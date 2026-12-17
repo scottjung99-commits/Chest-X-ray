@@ -1,0 +1,10 @@
+PyMySQL==1.1.1
+cryptography==45.0.3
+requests==2.32.4
+numpy==2.2.6
+scipy==1.15.3
+Pillow==11.2.1
+matplotlib==3.10.3
+opencv-python-headless==4.11.0.86
+transformers==4.53.3
+filelock==3.18.0

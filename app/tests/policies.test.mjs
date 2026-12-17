@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { findings } from "../findings.mjs";
+import { publicFollowup,applyFollowup } from "../followup.mjs";
+import { buildAnswer,followupSummary,followupPayload } from "../answer-format.mjs";
+const root=new URL("../",import.meta.url);
+test("new calibration thresholds",()=>{assert.equal(findings[0].ensembleThreshold,.3089678961993077);assert.equal(findings[5].ensembleThreshold,.396335315729675);});
+test("HTML CSS and login script remain byte-identical",()=>{const manifest=JSON.parse(readFileSync(new URL("DESIGN_PRESERVATION.json",root)));for(const [name,v] of Object.entries(manifest))assert.equal(createHash("sha256").update(readFileSync(new URL(name,root))).digest("hex"),v.original_sha256);});
+test("new notebook uses fixed EIG prior",()=>{const a={target:"Edema",answers:[]},b=structuredClone(a);const first=publicFollowup(a).next.qid;applyFollowup(a,{qid:first,answer:"yes"});applyFollowup(b,{qid:first,answer:"no"});assert.equal(publicFollowup(a).next.qid,publicFollowup(b).next.qid);});
+test("maximum three questions and early termination",()=>{const a={target:"Cardiomegaly",answers:[]};for(let i=0;i<3;i++){const q=publicFollowup(a).next;assert.ok(q);applyFollowup(a,{qid:q.qid,answer:"unknown"});}assert.equal(publicFollowup(a).next,null);const b={target:"Atelectasis",answers:[]};assert.ok(applyFollowup(b,{finish:true}));assert.equal(publicFollowup(b).next,null);});
+test("followup summary retains uncertainty",()=>{const out=followupSummary({},[{qid:"Q01",answer:"unknown"}]);assert.match(out,/확인되지/);assert.match(out,/변경하지 않았습니다/);assert.doesNotMatch(out,/%|\*/);});
+test("final answer separates scores from questionnaire",()=>{const all=findings.map(f=>({...f,probability:.4,estimated:f.label==="Atelectasis"}));const out=buildAnswer({question:"무기폐가 있나요?",scope:"named",selected:all.slice(0,1),allFindings:all,positiveCount:1,followupTargetLabel:"Atelectasis",recordedAnswers:[{qid:"Q01",answer:"unknown"}],hasGradcam:false});assert.match(out,/영상 분석 결과/);assert.match(out,/추가 질문 종합/);assert.doesNotMatch(out,/%|\*/);});
+test("LLM payload contains evidence without patient data",()=>{const all=findings.map(f=>({...f,estimated:true}));const out=followupPayload({followupTargetLabel:"Atelectasis",allFindings:all,recordedAnswers:[{qid:"Q01",answer:"unknown"}],patientName:"SECRET"});assert.equal(out.unknown_count,1);assert.equal(out.followup_answers[0].answer,"모름");assert.ok(!JSON.stringify(out).includes("SECRET"));});

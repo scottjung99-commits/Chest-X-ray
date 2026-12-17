@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="흉부 X-ray 이미지 분석과 환자별 결과 관리 작업 공간">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>CXR Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/workspace.js" defer></script>
+</head>
+<body>
+  <noscript>회원가입과 로그인을 사용하려면 JavaScript를 켜 주세요.</noscript>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M6 12h3l2-4 2.5 8 1.5-4H18"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M6 12h12"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h16M9 15v-3m5 3V8m5 7V5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-8h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  </svg>
+
+  <div class="workspace" id="workspace" hidden>
+    <a class="skip" href="#main-content">본문 바로가기</a>
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="CXR Workspace 홈">
+        <span class="brand-mark"><svg aria-hidden="true" class="icon"><use href="#logo"/></svg></span>
+        <span>RayTalk<small>CHEST X-RAY ANALYSIS</small></span>
+      </a>
+      <p class="nav-label">메뉴 </p>
+      <nav class="sidebar-nav" aria-label="작업 공간 메뉴">
+        <a href="#home"><svg aria-hidden="true" class="icon"><use href="#home"/></svg>홈</a>
+        <a href="#analysis"><svg aria-hidden="true" class="icon"><use href="#scan"/></svg>분석</a>
+        <a href="#stats"><svg aria-hidden="true" class="icon"><use href="#chart"/></svg>통계</a>
+        <a href="#search"><svg aria-hidden="true" class="icon"><use href="#search"/></svg>검색</a>
+      </nav>
+    </aside>
+
+    <div class="workspace-body">
+      <header class="topbar">
+        <div class="breadcrumb"><span>메뉴</span><span class="divider">/</span><strong id="crumb">홈</strong></div>
+        <div class="account-actions">
+          <a class="account-link" id="account-link" href="#profile"><svg aria-hidden="true" class="icon"><use href="#user"/></svg>내 정보</a>
+          <button class="account-link" id="logout-button" type="button"><svg aria-hidden="true" class="icon"><use href="#logout"/></svg>로그아웃</button>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <p id="workspace-message" class="auth-message workspace-message" role="status" hidden></p>
+        <section class="screen" data-screen="home" hidden aria-labelledby="home-title">
+          <div class="screen-heading">
+            <p class="eyebrow"><span></span> 메인 </p>
+            <h1 id="home-title" tabindex="-1">홈</h1>
+            <p class="subtext">흉부 X-ray 분석을 시작하거나 기존 결과를 확인하세요.</p>
+          </div>
+          <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-content">
+              <p class="visual-kicker"><span></span> CHEST X-RAY</p>
+              <h2 id="hero-title">흉부 X-ray 분석</h2>
+              <p>이미지를 선택해 질병을 찾아보세요.</p>
+              <a class="button hero-button" href="#analysis"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg>새 분석 시작<svg aria-hidden="true" class="icon end-icon"><use href="#arrow"/></svg></a>
+            </div>
+            <img class="hero-art" src="/chest-schematic.svg" alt="" width="480" height="330">
+          </section>
+
+          <div class="home-grid">
+            <section class="card recent" aria-labelledby="recent-title">
+              <div class="card-heading">
+                <div><h2 id="recent-title"><svg aria-hidden="true" class="icon"><use href="#clock"/></svg>최근 분석</h2><p>최근에 진행한 분석 결과를 확인하세요.</p></div>
+                <a href="#search" class="text-link">전체 보기<svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></a>
+              </div>
+              <div class="empty recent-empty" id="recent-empty">
+                <div class="tile-icon"><svg aria-hidden="true" class="icon"><use href="#file"/></svg></div>
+                <strong>아직 분석 기록이 없어요</strong>
+                <span>분석을 완료하면 여기에 표시됩니다.</span>
+              </div>
+              <ul class="recent-list" id="recent-list" hidden></ul>
+            </section>
+            <section class="card shortcuts" aria-labelledby="shortcuts-title">
+              <div class="card-heading">
+                <div><h2 id="shortcuts-title">바로가기</h2><p>자주 쓰는 메뉴를 바로 열 수 있어요.</p></div>
+              </div>
+              <div class="shortcut-list">
+                <a href="#stats"><span class="tile-icon"><svg aria-hidden="true" class="icon"><use href="#chart"/></svg></span><span><strong>분석 통계</strong><small>누적 분석 현황</small></span><svg aria-hidden="true" class="icon shortcut-arrow"><use href="#arrow"/></svg></a>
+                <a href="#search"><span class="tile-icon"><svg aria-hidden="true" class="icon"><use href="#search"/></svg></span><span><strong>기록 검색</strong><small>이전 분석 결과 찾기</small></span><svg aria-hidden="true" class="icon shortcut-arrow"><use href="#arrow"/></svg></a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="analysis" hidden aria-labelledby="analysis-title">
+          <div class="screen-heading"><p class="eyebrow"><span></span> 메뉴 </p><h1 id="analysis-title" tabindex="-1">분석</h1><p class="subtext">흉부 X-ray 이미지와 질문을 업로드하고, 분석 결과를 확인하세요.</p></div>
+          <div class="card detail-card">
+            <div class="card-heading"><div><h2>환자 정보, 이미지 및 질문 입력</h2><p></p></div></div>
+            <form id="analysis-form" method="post" enctype="multipart/form-data">
+              <fieldset id="analysis-fields" class="analysis-fields">
+                <div class="field-grid">
+                  <div class="field"><label for="patient-name">환자 이름</label><input id="patient-name" name="patientName" maxlength="80" required></div>
+                  <div class="field"><label for="patient-number">환자 번호</label><input id="patient-number" name="patientNumber" maxlength="40" placeholder="예) P001" required></div>
+                  <div class="field"><label for="gender">성별</label><select id="gender" name="gender" required>
+                    <option value="">선택</option><option value="male">남자</option><option value="female">여자</option>
+                  </select></div>
+                  <div class="field"><label for="age-band">연령대</label><select id="age-band" name="ageBand" required>
+                    <option value="">선택</option><option value="0-19">0–19세</option><option value="20-39">20–39세</option><option value="40-59">40–59세</option><option value="60-79">60–79세</option><option value="80+">80세 이상</option><option value="unknown">미상</option>
+                  </select></div>
+                </div>
+                <div class="upload-box">
+                  <div class="tile-icon"><svg aria-hidden="true" class="icon"><use href="#upload"/></svg></div>
+                  <label for="image-file"><strong>흉부 X-ray 이미지</strong></label>
+                  <span>최대 10 MB 사이즈의 PNG 또는 JPEG 파일 업로드 </span>
+                  <input type="file" id="image-file" name="image" accept=".png,.jpg,.jpeg,image/png,image/jpeg" required>
+                  <figure class="upload-preview" id="upload-preview" hidden></figure>
+                  <p id="upload-preview-message" class="file-message" role="status" hidden></p>
+                </div>
+                <div class="field analysis-question">
+                  <label for="analysis-question">질문 <span class="file-message">(선택)</span></label>
+                  <textarea id="analysis-question" rows="3" maxlength="1000" aria-describedby="analysis-question-hint" placeholder="예) 어떤 질병이 있다고 판단되나요?"></textarea>
+                  <p id="analysis-question-hint" class="file-message">시스템에서 지원하는 질병에 대해 질문할 수 있습니다. 환자 개인정보는 질문에서 제외해 주세요.</p>
+                </div>
+              </fieldset>
+              <div class="form-actions">
+                <button id="run-analysis" type="submit" class="button primary"><svg aria-hidden="true" class="icon"><use href="#scan"/></svg>분석 실행</button>
+                <button type="reset" class="button secondary">초기화</button>
+                <p id="analysis-message" class="inline-message" role="status"></p>
+              </div>
+            </form>
+          </div>
+          <section class="card detail-card stacked-card" id="analysis-result" aria-labelledby="analysis-result-title" hidden>
+            <div class="card-heading"><div><h2 id="analysis-result-title" tabindex="-1">이미지 분석 결과</h2><p>이미지 분석 모델의 질병별 기준을 적용한 추정 결과입니다. 정확한 진단은 의료진의 판독이 필요합니다.</p></div></div>
+            <div id="analysis-record"></div>
+            <div id="analysis-followup"></div>
+            <section class="analysis-answer" id="language-result" aria-labelledby="language-title" hidden>
+              <h3 id="language-title">답변</h3>
+              <p class="file-message">분석 결과를 활용하여 생성된 참고용 답변입니다.</p>
+              <p class="submitted-question" id="submitted-question"></p>
+              <p id="language-message" class="inline-message" role="status" hidden></p>
+              <p id="language-answer" class="language-answer" hidden></p>
+              <button id="retry-language" type="button" class="button secondary" hidden>답변 다시 받기</button>
+            </section>
+          </section>
+        </section>
+
+        <section class="screen" data-screen="stats" hidden aria-labelledby="stats-title">
+          <div class="screen-heading"><p class="eyebrow"><span></span> 메뉴 </p><h1 id="stats-title" tabindex="-1">통계</h1><p class="subtext">내 분석 기록에서 연령대별로 자주 추정된 질병을 확인합니다.</p></div>
+          <div class="card wide-card">
+            <div class="card-heading"><div><h2>연령대별 추정 질병</h2><p>같은 연령대에서 동일 환자 번호는 질병별 한 번만 집계합니다. 한 환자가 여러 질병에 포함될 수 있습니다.</p></div></div>
+            <p id="stats-message" class="inline-message" role="status"></p>
+            <div class="table-scroll" id="stats-table" hidden></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="search" hidden aria-labelledby="search-title">
+          <div class="screen-heading"><p class="eyebrow"><span></span> 메뉴 </p><h1 id="search-title" tabindex="-1">검색</h1><p class="subtext">내 분석 기록을 환자 이름이나 환자 번호로 검색합니다.</p></div>
+          <div class="card wide-card">
+            <div class="card-heading"><div><h2>분석 기록 검색</h2><p>환자 이름 또는 번호를 입력하세요. 검색어를 비우면 최근 기록을 표시합니다.</p></div></div>
+            <form class="search-form" id="search-form" role="search" method="post">
+              <label class="sr-only" for="search-field">검색 기준</label>
+              <select id="search-field"><option value="name">환자 이름</option><option value="number">환자 번호</option></select>
+              <label class="sr-only" for="search-query">검색어</label>
+              <input id="search-query" type="search" placeholder="환자 번호 또는 이름" maxlength="80">
+              <button class="button primary" type="submit"><svg aria-hidden="true" class="icon"><use href="#search"/></svg>검색</button>
+            </form>
+            <p id="search-message" class="inline-message" role="status"></p>
+            <div class="saved-results" id="search-results"></div>
+            <button class="button secondary" id="search-more" type="button" hidden>더 보기</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="profile" hidden aria-labelledby="profile-title">
+          <div class="screen-heading"><p class="eyebrow"><span></span> 계정</p><h1 id="profile-title" tabindex="-1">내 정보</h1><p class="subtext">로그인한 계정의 기본 정보를 확인하세요.</p></div>
+          <div class="card detail-card profile-card">
+            <div class="card-heading"><div><h2>기본 정보</h2></div></div>
+            <dl><div><dt>아이디</dt><dd id="profile-username"></dd></div><div><dt>이름</dt><dd id="profile-name"></dd></div></dl>
+          </div>
+          <div class="card detail-card profile-withdrawal">
+            <div class="card-heading"><div><h2>회원탈퇴</h2></div></div>
+            <p class="subtext">탈퇴하면 계정과 저장한 X-ray 분석 기록이 삭제됩니다.</p>
+            <div class="form-actions"><button class="button danger-outline" id="open-withdrawal" type="button">회원탈퇴</button></div>
+          </div>
+          <dialog class="card withdrawal-dialog" id="withdrawal-dialog" aria-labelledby="withdrawal-title" aria-describedby="withdrawal-description">
+            <h2 id="withdrawal-title">회원탈퇴 확인</h2>
+            <p class="subtext" id="withdrawal-description">계정과 이 계정의 분석 기록 및 Grad-CAM이 삭제됩니다. 계속하려면 현재 비밀번호를 입력하세요.</p>
+            <form id="withdrawal-form" method="post">
+              <div class="auth-field">
+                <label for="withdrawal-password">현재 비밀번호</label>
+                <input id="withdrawal-password" type="password" autocomplete="current-password" maxlength="256" required>
+              </div>
+              <p class="auth-message" id="withdrawal-message" role="status" hidden></p>
+              <div class="form-actions">
+                <button class="button secondary" id="cancel-withdrawal" type="button" autofocus>취소</button>
+                <button class="button danger" id="confirm-withdrawal" type="submit">회원탈퇴</button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
