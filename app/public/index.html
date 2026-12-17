@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="흉부 X-ray 이미지 분석과 환자별 결과 관리 작업 공간">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>RayTalk</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/login.js" defer></script>
+</head>
+<body>
+  <noscript>회원가입과 로그인을 사용하려면 JavaScript를 켜 주세요.</noscript>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M6 12h3l2-4 2.5 8 1.5-4H18"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M6 12h12"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 4v16h16M9 15v-3m5 3V8m5 7V5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-8h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  </svg>
+
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+    <div class="signup-visual">
+      <div class="brand brand-light">
+        <span class="brand-mark"><svg aria-hidden="true" class="icon"><use href="#logo"/></svg></span>
+        <span>RayTalk<small>CHEST X-RAY ANALYSIS</small></span>
+      </div>
+      <div class="signup-caption">
+        <p class="visual-kicker">CHEST X-RAY IMAGE </p>
+        <p>흉부 X-ray<br>분석 시스템</p>
+        <span>이미지 분석부터 결과 검색과 통계까지 한곳에서.</span>
+      </div>
+      <img class="signup-art" src="./chest-schematic.svg" alt="" width="480" height="330">
+    </div>
+    <div class="signup-body">
+      <div class="signup-form-wrap">
+        <div class="brand mobile-brand">
+          <span class="brand-mark"><svg aria-hidden="true" class="icon"><use href="#logo"/></svg></span>
+          <span>RayTalk<small>CHEST X-RAY ANALYSIS</small></span>
+        </div>
+        <p class="eyebrow"><span></span> 시작하기</p>
+        <h1 id="signup-title" tabindex="-1">로그인</h1>
+        <p class="subtext" id="auth-intro">등록한 아이디와 비밀번호를 입력하세요.</p>
+        <form id="signup-form" method="post">
+          <div class="auth-field">
+            <label for="username">아이디</label>
+            <input id="username" name="username" autocomplete="username" minlength="3" maxlength="32" placeholder="아이디" required>
+          </div>
+          <div id="name-row" class="auth-field" hidden>
+            <label for="display-name">이름</label>
+            <input id="display-name" name="name" autocomplete="name" maxlength="80" placeholder="이름" disabled>
+          </div>
+          <div class="auth-field">
+            <label for="password">비밀번호</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" aria-describedby="password-hint" required>
+            <small id="password-hint" hidden>10자 이상 · 영문 대문자, 소문자, 숫자, 특수문자 포함</small>
+          </div>
+          <p id="auth-message" class="auth-message" role="status" hidden></p>
+          <button class="button primary signup-submit" type="submit" disabled><span id="auth-submit-text">로그인</span> <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+          <button id="auth-mode" class="sample-button" type="button" disabled>사용자 등록</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

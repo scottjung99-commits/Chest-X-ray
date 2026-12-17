@@ -1,0 +1,27 @@
+/* RayTalk · class-specific CXformer maps, scoped to newly analysed records. */
+.cam-grid { grid-template-columns: minmax(0,.97fr) minmax(0,1.15fr); align-items: start; }
+.cam-viewer { min-width:0; color:var(--ink); }
+.cam-tools, .cam-tools label, .cam-selector, .cam-select { display:flex; align-items:center; }
+.cam-tools { gap:12px; flex-wrap:wrap; font-size:12px; }
+.cam-tools strong { margin-right:auto; font-size:14px; }
+.cam-tools label { gap:5px; color:var(--muted); cursor:pointer; }
+.cam-tools input { width:14px; height:14px; margin:0; accent-color:var(--accent); }
+.cam-enlarge { padding:4px 0; background:transparent; border:none; font-weight:650; color:var(--accent); }
+.cam-selector { gap:5px; flex-wrap:wrap; margin:8px 0 10px; }
+.cam-select { gap:5px; padding:6px 9px; border:1px solid var(--line); border-radius:7px; color:var(--ink); background:white; font-size:12px; font-weight:650; }
+.cam-select:hover { background:var(--soft-blue); }
+.cam-select[aria-pressed="true"] { color:#fff; background:#163a6a; border-color:#163a6a; }
+.cam-swatch { width:10px; height:10px; border-radius:3px; background:currentColor; box-shadow:inset 0 0 0 1px #0d244640; }
+.cam-color-positive { color:#38ed65; }
+.cam-color-review { color:#ffe02b; }
+.cam-stage { position:relative; isolation:isolate; width:100%; aspect-ratio:1; border-radius:10px; overflow:hidden; background:#0c1a2e; }
+.result-grid .cam-stage img, .cam-marks, .cam-message { position:absolute; inset:0; width:100%; height:100%; border:none; border-radius:0; }
+.cam-stage[aria-busy="true"] img, .cam-clean .cam-marks { visibility:hidden; }
+.cam-marks { pointer-events:none; display:block; }
+.cam-message { display:grid; place-items:center; color:#e6effd; font-size:13px; }
+.cam-note, .cam-warning, .cam-held { margin-top:6px; color:var(--muted); font-size:12px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+.cam-note:empty, .cam-held:empty { display:none; }
+.cam-held { color:#85501a; white-space:pre-line; }
+.cam-grid.cam-large { grid-template-columns:minmax(0,1fr); }
+.cam-grid.cam-large .cam-viewer { width:min(100%,680px); margin-inline:auto; }
+@media (max-width:900px) { .cam-grid { grid-template-columns:minmax(0,1fr); } }
