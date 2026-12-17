@@ -1,0 +1,22 @@
+{
+  "public/index.html": {
+    "original_sha256": "9a31702b740d7c4da93dee51d624f88d0fdc4e0261b79c61d6c52ed91a525fc3",
+    "updated_sha256": "9a31702b740d7c4da93dee51d624f88d0fdc4e0261b79c61d6c52ed91a525fc3"
+  },
+  "public/styles.css": {
+    "original_sha256": "8b0dacb2c8613f1f9be8fa23260f5417913d9f8a81dbe3e41b6f16b71b6d8d1b",
+    "updated_sha256": "8b0dacb2c8613f1f9be8fa23260f5417913d9f8a81dbe3e41b6f16b71b6d8d1b"
+  },
+  "public/login.js": {
+    "original_sha256": "6721b6a7988ba4915e1fdefbfef7fe86dd5a0c2ef529e3ecb5ca8f12dcbb2d7c",
+    "updated_sha256": "6721b6a7988ba4915e1fdefbfef7fe86dd5a0c2ef529e3ecb5ca8f12dcbb2d7c"
+  },
+  "public/chest-schematic.svg": {
+    "original_sha256": "5b5ca653d36d663807c75d52ec00cad28b2e4a95f1dad6f90a5affd07a2e3d18",
+    "updated_sha256": "5b5ca653d36d663807c75d52ec00cad28b2e4a95f1dad6f90a5affd07a2e3d18"
+  },
+  "views/workspace.html": {
+    "original_sha256": "f1f485de1028d3bd7c8ea3878d791dcf2b188caade4acc411caf88331ecd34e2",
+    "updated_sha256": "f1f485de1028d3bd7c8ea3878d791dcf2b188caade4acc411caf88331ecd34e2"
+  }
+}

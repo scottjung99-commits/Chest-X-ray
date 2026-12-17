@@ -1,0 +1,15 @@
+{
+  "source": "CheXpert_1125(1).zip",
+  "source_sha256": "4148797693ee3f4ce060ced9a1a8e459f5ee3fd9f5ffa5b9dc9b7e54e4b0bf02",
+  "sha256": {
+    "model/best.pt": "a32f6bd89e8de89309120d844778aca632ea0da5da89d7e706353e5994c3475a",
+    "model/best_baseline.pth": "ced60ddfd09e55b1568249aa6ddcb61ab6c58e764eefa2c359f8ab5b5705b702",
+    "model/calibration_thresholds_full4_70_30.json": "a01704be938688fa38b393be79a2d6e38cebaad6ff4576bcea4f10308b9536b3",
+    "model/cxformer/config.json": "6d274d5cf48f2de69681bb97a91c3f9008a898c96f11bb84dd5e51a686476279",
+    "model/cxformer/preprocessor_config.json": "424ff1c1af0a5a54efebd6b7707986f3b30d0e8343ee9454f3e2523aee6cec78",
+    "raytalk_model/cx_processor.py": "5c5f28d602fc5444af0c22c305bc2df052a904957af31b69f55f9dd44a594a05",
+    "source/CheXpert_1125.ipynb": "f9d3cc64a8b435bb0bcac095f9b2ee9d0d76ceac60cffaab740c76dee34f7542",
+    "vendor/node/node.exe": "c5ff4c736112dd483c750fd4149d30c8a116db1a49b8b3ec88be4b65e6c86c19",
+    "installers/python-3.12.10-amd64.exe": "67b5635e80ea51072b87941312d00ec8927c4db9ba18938f7ad2d27b328b95fb"
+  }
+}

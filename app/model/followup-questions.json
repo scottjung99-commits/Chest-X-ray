@@ -1,0 +1,309 @@
+{
+  "QUESTIONS": [
+    {
+      "qid": "Q01",
+      "text": "최근 전신마취를 동반한 수술을 받았나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK545316/",
+      "evidence": "정성",
+      "caveat": "수술 직후 집단의 위험인자, 전체 X-ray 유효 LR 미확보"
+    },
+    {
+      "qid": "Q02",
+      "text": "최근 장기간 누워 있거나 움직임이 제한됐나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK545316/",
+      "evidence": "정성",
+      "caveat": "침상안정과 무기폐 연관, 2×2 진단표 미확보"
+    },
+    {
+      "qid": "Q03",
+      "text": "만성 기관지염 등 호흡기질환을 진단받았나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK545316/",
+      "evidence": "정성·재검토",
+      "caveat": "광범위한 호흡기질환 과거력이 무기폐를 구별한다는 근거 약함; 질문 수정 권장"
+    },
+    {
+      "qid": "Q04",
+      "text": "고혈압을 진단받은 적이 있나요?",
+      "clinical_target": "hf",
+      "se": 0.669,
+      "sp": 0.507,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
+      "evidence": "간접정량",
+      "caveat": "EIG는 심비대가 아닌 급성 심부전 진단에 대한 값"
+    },
+    {
+      "qid": "Q05",
+      "text": "심근병증이나 심장판막 질환을 진단받았나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK542296/",
+      "evidence": "정성",
+      "caveat": "심비대 원인 연관성만; 직접 LR 미확보"
+    },
+    {
+      "qid": "Q06",
+      "text": "과거 심근경색을 진단받은 적이 있나요?",
+      "clinical_target": "hf",
+      "se": 0.318,
+      "sp": 0.871,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
+      "evidence": "간접정량",
+      "caveat": "심부전 진단 LR이므로 심비대 자체에 직접 사용 금지"
+    },
+    {
+      "qid": "Q07",
+      "text": "측정한 체온이 최근 38°C 이상이었나요?",
+      "clinical_target": "pneumonia",
+      "se": 0.4,
+      "sp": 0.88,
+      "source": "https://www.nature.com/articles/s41598-019-44145-y",
+      "evidence": "간접정량",
+      "caveat": "온도 ≥38°C로 정리했지만 메타분석 일부 연구 ≥37.8°C 포함"
+    },
+    {
+      "qid": "Q08",
+      "text": "최근 기침이 있나요?",
+      "clinical_target": "pneumonia",
+      "se": 0.91,
+      "sp": 0.28,
+      "source": "https://www.nature.com/articles/s41598-019-44145-y",
+      "evidence": "간접정량",
+      "caveat": "일부 원 연구가 기침 환자로 모집되어 선택 편향 가능"
+    },
+    {
+      "qid": "Q09",
+      "text": "측정한 호흡수가 분당 20회 이상인가요?",
+      "clinical_target": "pneumonia",
+      "se": 0.29,
+      "sp": 0.91,
+      "source": "https://www.nature.com/articles/s41598-019-44145-y",
+      "evidence": "간접정량",
+      "caveat": "원 연구별 20/22/24회 기준이 혼합; 심부전용 LR 아님"
+    },
+    {
+      "qid": "Q10",
+      "text": "측정한 맥박수가 분당 100회를 넘나요?",
+      "clinical_target": "pneumonia",
+      "se": 0.33,
+      "sp": 0.88,
+      "source": "https://www.nature.com/articles/s41598-019-44145-y",
+      "evidence": "간접정량",
+      "caveat": "원 연구 일부 ≥100과 >100 혼합"
+    },
+    {
+      "qid": "Q11",
+      "text": "기존에 심부전을 진단받은 적이 있나요?",
+      "clinical_target": "hf",
+      "se": 0.555,
+      "sp": 0.802,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
+      "evidence": "간접정량",
+      "caveat": "이미지 Edema/흉수/심비대 각각에 대한 LR로 쓰면 안 됨"
+    },
+    {
+      "qid": "Q12",
+      "text": "누우면 숨이 차고 앉으면 편해지나요?",
+      "clinical_target": "hf",
+      "se": 0.521,
+      "sp": 0.705,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
+      "evidence": "간접정량",
+      "caveat": "기좌호흡과 야간 호흡곤란은 상관성이 높음"
+    },
+    {
+      "qid": "Q13",
+      "text": "밤에 갑자기 숨이 차서 깬 적이 있나요?",
+      "clinical_target": "hf",
+      "se": 0.462,
+      "sp": 0.739,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
+      "evidence": "간접정량",
+      "caveat": "PND; 다른 심부전 증상과 의존성 있음"
+    },
+    {
+      "qid": "Q14",
+      "text": "최근 다리나 발이 부었나요?",
+      "clinical_target": "hf",
+      "se": 0.519,
+      "sp": 0.752,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860389/",
+      "evidence": "간접정량",
+      "caveat": "다리 부종과 기좌호흡은 독립 아님"
+    },
+    {
+      "qid": "Q15",
+      "text": "간경변 등 만성 간질환이 있나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5849448/",
+      "evidence": "정성",
+      "caveat": "흉수의 원인 설명; 존재 여부에 대한 진단 LR 미확보"
+    },
+    {
+      "qid": "Q16",
+      "text": "암을 진단받거나 치료받은 적이 있나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5849448/",
+      "evidence": "정성",
+      "caveat": "악성흉수 관련 병력이나 비암성 흉수도 흔함; 직접 LR 미확보"
+    },
+    {
+      "qid": "Q17",
+      "text": "신부전이나 신증후군을 진단받았나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.aafp.org/afp/2023/1100/pleural-effusion",
+      "evidence": "정성",
+      "caveat": "체액저류 관련 병력; 직접 LR 미확보"
+    },
+    {
+      "qid": "Q18",
+      "text": "갑자기 한쪽 가슴에 날카로운 통증이 생겼나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+      "evidence": "정성",
+      "caveat": "기흉 징후이나 무증상 가능; 양성 진단을 확정하지 못함"
+    },
+    {
+      "qid": "Q19",
+      "text": "갑자기 숨이 차기 시작했나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+      "evidence": "정성",
+      "caveat": "숨참은 비특이적; 폐렴 일반 dyspnea LR과 구별"
+    },
+    {
+      "qid": "Q20",
+      "text": "과거 기흉을 진단받은 적이 있나요?",
+      "clinical_target": null,
+      "se": null,
+      "sp": null,
+      "source": "https://thorax.bmj.com/content/78/Suppl_3/s1.long",
+      "evidence": "정성",
+      "caveat": "재발 위험과 현재 영상상 기흉 존재 LR은 다름"
+    }
+  ],
+  "QUANT_POOLS": {
+    "Cardiomegaly": [
+      "Q04",
+      "Q06",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+    ],
+    "Edema": [
+      "Q04",
+      "Q06",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+    ],
+    "Pleural Effusion": [
+      "Q04",
+      "Q06",
+      "Q11",
+      "Q12",
+      "Q13",
+      "Q14"
+    ],
+    "Consolidation": [
+      "Q07",
+      "Q08",
+      "Q09",
+      "Q10"
+    ]
+  },
+  "QUAL_POOLS": {
+    "Atelectasis": [
+      "Q01",
+      "Q02",
+      "Q03"
+    ],
+    "Cardiomegaly": [
+      "Q05"
+    ],
+    "Pleural Effusion": [
+      "Q15",
+      "Q16",
+      "Q17"
+    ],
+    "Pneumothorax": [
+      "Q18",
+      "Q19",
+      "Q20"
+    ]
+  },
+  "EVIDENCE_Q_SHORT": {
+    "Q01": "전신마취 수술",
+    "Q02": "장기간 움직임 제한",
+    "Q03": "만성 호흡기질환 병력",
+    "Q04": "고혈압 병력",
+    "Q05": "심근병증·판막질환",
+    "Q06": "과거 심근경색",
+    "Q07": "38°C 이상 발열",
+    "Q08": "최근 기침",
+    "Q09": "빠른 호흡",
+    "Q10": "빠른 맥박",
+    "Q11": "심부전 병력",
+    "Q12": "기좌호흡",
+    "Q13": "야간 호흡곤란",
+    "Q14": "다리·발 부종",
+    "Q15": "만성 간질환",
+    "Q16": "암 병력",
+    "Q17": "신장질환",
+    "Q18": "갑작스러운 한쪽 흉통",
+    "Q19": "갑작스러운 숨참",
+    "Q20": "기흉 병력"
+  },
+  "ALIASES": {
+    "Atelectasis": [
+      "무기폐",
+      "atelectasis"
+    ],
+    "Cardiomegaly": [
+      "심비대",
+      "심장비대",
+      "cardiomegaly"
+    ],
+    "Consolidation": [
+      "폐경화",
+      "폐 실질 경화",
+      "consolidation",
+      "폐렴"
+    ],
+    "Edema": [
+      "폐부종",
+      "pulmonary edema"
+    ],
+    "Pleural Effusion": [
+      "흉수",
+      "흉막삼출",
+      "흉막 삼출",
+      "pleural effusion"
+    ],
+    "Pneumothorax": [
+      "기흉",
+      "pneumothorax"
+    ]
+  }
+}

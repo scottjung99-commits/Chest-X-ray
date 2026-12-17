@@ -1,0 +1,78 @@
+{
+  "labels": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Pleural Effusion",
+    "Pneumothorax"
+  ],
+  "weights": {
+    "CXformer": 0.7,
+    "DenseNet": 0.3
+  },
+  "val_cal_manifest_sha256": "87bdaf8687dc0d5cb4d19edf1f0474c3a8334ba6d707f30cdf5a3a7f6b16267e",
+  "cxformer_sha256": "a32f6bd89e8de89309120d844778aca632ea0da5da89d7e706353e5994c3475a",
+  "dense_sha256": "ced60ddfd09e55b1568249aa6ddcb61ab6c58e764eefa2c359f8ab5b5705b702",
+  "dense_preprocess": "fit256_bicubic_imagenet",
+  "dense_preprocess_verified": true,
+  "fit_split": "val_cal",
+  "threshold_policy": "F1-max on val_cal",
+  "limitations": "내부 개발 분할에서 추정한 확률이며 임상적 질환 확률 아님",
+  "per_disease": {
+    "Atelectasis": {
+      "calibrator": {
+        "method": "platt_logit",
+        "slope": 1.0126590035690175,
+        "intercept": -0.08043387948431428
+      },
+      "threshold": 0.3089678961993077,
+      "val_cal_n": 1377
+    },
+    "Cardiomegaly": {
+      "calibrator": {
+        "method": "platt_logit",
+        "slope": 1.0892830399555835,
+        "intercept": -0.06358319449029452
+      },
+      "threshold": 0.4609729263834898,
+      "val_cal_n": 1377
+    },
+    "Consolidation": {
+      "calibrator": {
+        "method": "platt_logit",
+        "slope": 1.0237775154868485,
+        "intercept": -0.02949967206992413
+      },
+      "threshold": 0.5052937849944944,
+      "val_cal_n": 1377
+    },
+    "Edema": {
+      "calibrator": {
+        "method": "platt_logit",
+        "slope": 1.083416359175439,
+        "intercept": -0.12176283377464038
+      },
+      "threshold": 0.3521130894699099,
+      "val_cal_n": 1377
+    },
+    "Pleural Effusion": {
+      "calibrator": {
+        "method": "platt_logit",
+        "slope": 1.0058662384141117,
+        "intercept": -0.005995044615358305
+      },
+      "threshold": 0.3512554751739272,
+      "val_cal_n": 1377
+    },
+    "Pneumothorax": {
+      "calibrator": {
+        "method": "platt_logit",
+        "slope": 1.1508185603446228,
+        "intercept": -0.9679685896016782
+      },
+      "threshold": 0.396335315729675,
+      "val_cal_n": 1377
+    }
+  }
+}
